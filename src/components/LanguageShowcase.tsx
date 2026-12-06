@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 import { useEffect, useState } from 'react';
+import { sitePath } from '../sitePath';
 
 type LanguageMetric = {
   name: string;
@@ -61,7 +62,7 @@ export default function LanguageShowcase() {
 
   useEffect(() => {
     let active = true;
-    fetch('/language-metrics.json')
+    fetch(sitePath('language-metrics.json'))
       .then(async (response) => {
         if (!response.ok) throw new Error(`Language metrics request failed with status ${response.status}.`);
         const payload: unknown = await response.json();

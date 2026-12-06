@@ -270,10 +270,17 @@ export default function App() {
   });
   const isAbout = pathname.endsWith('/about.html');
   const isTimeline = pathname.endsWith('/timeline.html');
-  const isProtectedUsers = pathname.startsWith('/protectedUSERS_root_path_secure');
+  const isProtectedUsers = pathname.startsWith(PROTECTED_USERS_URL);
 
   useEffect(() => {
-    const appPaths = new Set(['/', '/index.html', '/about.html', '/timeline.html', PROTECTED_USERS_URL]);
+    const appRoot = sitePath();
+    const appPaths = new Set([
+      appRoot,
+      `${appRoot}index.html`,
+      `${appRoot}about.html`,
+      `${appRoot}timeline.html`,
+      PROTECTED_USERS_URL,
+    ]);
     const handleNavigation = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||

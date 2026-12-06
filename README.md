@@ -41,9 +41,9 @@ The language metric table is regenerated as part of the build:
 | 🦀 Rust | 12.5% | 1.0% | 1 | `.rs` | [Open](./starters/rust/README.md) |
 | 🐹 Go | 12.5% | 0.9% | 2 | `.go` | [Open](./starters/go/README.md) |
 | 🐍 Python | 12.5% | 2.1% | 4 | `.py` | [Open](./starters/python/README.md) |
-| 🔷 TypeScript | 12.5% | 53.4% | 24 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
+| 🔷 TypeScript | 12.5% | 53.5% | 24 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
 | ⚡ JavaScript | 12.5% | 12.4% | 6 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
-| 🗃️ SQL | 12.5% | 0.8% | 5 | `.sql` | [Open](./starters/sql/README.md) |
+| 🗃️ SQL | 12.5% | 0.7% | 5 | `.sql` | [Open](./starters/sql/README.md) |
 | 🎨 CSS | 12.5% | 28.7% | 5 | `.css` | [Open](./starters/css/README.md) |
 | 🌐 HTML | 12.5% | 0.7% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
 <!-- language-metrics:end -->
