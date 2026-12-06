@@ -17,7 +17,7 @@ const NETWORK_SITES = [
   { login: 'khadijaSon', label: 'Khadija Son', url: 'https://khadijason.github.io/' },
   { login: 'Marociasong', label: 'Marocia Song', url: 'https://marociasong.github.io/' },
   { login: 'NoaOuahbi', label: 'Noa Ouahbi', url: 'https://noaouahbi.github.io/' },
-  { login: 'BENBAHmed', label: 'Mohamed Benbah', url: 'https://mohamedbenbah.github.io/' },
+  { login: 'BENBAHmed', label: 'Mohamed Benbah', url: 'https://benbahmed.github.io/mohamedbenbah.github.io/' },
 ];
 
 type Person = {

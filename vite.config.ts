@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
-  base: '/',
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/mohamedbenbah.github.io/' : '/',
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 700,

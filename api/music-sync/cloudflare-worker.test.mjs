@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import worker, { MusicRoom } from './cloudflare-worker.mjs';
 
-const origin = 'https://mohamedbenbah.github.io';
+const origin = 'https://benbahmed.github.io';
 const config = JSON.parse(readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8'));
 const configuredOrigins = config.vars.ALLOWED_ORIGINS.split(',').map((value) => value.trim());
 const clientOrigins = configuredOrigins.filter((value) => value.startsWith('https://'));
@@ -68,7 +68,7 @@ test('health endpoint returns 200 and static assets fall through when bound', as
     service: 'ECO-SYS music sync',
     status: 'ok',
     health: '/healthz',
-    frontend: 'https://mohamedbenbah.github.io',
+    frontend: 'https://benbahmed.github.io/mohamedbenbah.github.io/',
   });
 
   const health = await worker.fetch(new Request('https://relay.example/healthz'), env);
@@ -101,7 +101,7 @@ test('relay rejects unconfigured origins and answers preflight for allowed origi
 test('only the configured client site is allowed by the relay', async () => {
   const env = createEnvironment();
   env.ALLOWED_ORIGINS = clientOrigins.join(',');
-  assert.deepEqual(clientOrigins, ['https://mohamedbenbah.github.io']);
+  assert.deepEqual(clientOrigins, ['https://benbahmed.github.io']);
 
   for (const clientOrigin of clientOrigins) {
     const response = await worker.fetch(new Request('https://relay.example/v1/library', {

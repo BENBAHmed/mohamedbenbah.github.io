@@ -10,7 +10,7 @@ purposes only; it never contains cookie values or credentials.
 
 The production site uses this host:
 
-- <https://mohamedbenbah.github.io/>
+- <https://benbahmed.github.io/mohamedbenbah.github.io/>
 
 The `eco-theme` preference cookie is host-only and uses `Path=/`. It is not available to other users'
 `*.github.io` sites. Local `localhost` and `127.0.0.1` cookies belong to
@@ -20,11 +20,11 @@ different hosts and are not copied to the deployed site.
 
 | Name | Domain | Purpose | Lifetime and attributes |
 | --- | --- | --- | --- |
-| `eco-theme` | `mohamedbenbah.github.io` in production (host-only); the current dev host locally | Remembers the light/dark theme. It contains only a preference, not an authentication secret. | Up to 365 days; `Path=/`, `SameSite=Lax`, `Secure` on HTTPS. JavaScript-readable; no `Domain` attribute (host-only). |
+| `eco-theme` | `benbahmed.github.io` in production (host-only); the current dev host locally | Remembers the light/dark theme. It contains only a preference, not an authentication secret. | Up to 365 days; `Path=/`, `SameSite=Lax`, `Secure` on HTTPS. JavaScript-readable; no `Domain` attribute (host-only). |
 | `eco_github_oauth_state` | Authentication API hostname (host-only) | Short-lived OAuth state check during GitHub sign-in. | 10 minutes; `Path=/auth/github/callback`, `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS. |
 | `eco_protected_user_session` | Authentication API hostname (host-only) | Authenticates the protected-user API session after sign-in. | Up to 30 days; `Path=/`, `HttpOnly`; `SameSite=None; Secure` for HTTPS and `SameSite=Lax` for local HTTP development. |
 
-The API cookies belong to the API's hostname, not `mohamedbenbah.github.io`.
+The API cookies belong to the API's hostname, not `benbahmed.github.io`.
 GitHub Pages is static hosting and does not issue `HttpOnly` authentication
 cookies. The API stores only a hash of the random session token and does not
 store a GitHub access token. Browser privacy settings may block cross-site API

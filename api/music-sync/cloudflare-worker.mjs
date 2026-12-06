@@ -133,7 +133,7 @@ export default {
         service: 'ECO-SYS music sync',
         status: 'ok',
         health: '/healthz',
-        frontend: 'https://mohamedbenbah.github.io',
+        frontend: 'https://benbahmed.github.io/mohamedbenbah.github.io/',
       });
     }
     if (url.pathname === '/healthz') {

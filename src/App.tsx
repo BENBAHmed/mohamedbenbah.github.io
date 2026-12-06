@@ -28,19 +28,20 @@ import LanguageShowcase from './components/LanguageShowcase';
 import GitHubFollowButton from './components/GitHubFollowButton';
 import TimelinePage from './TimelinePage';
 import ProtectedUsersPage from './protectedUSERS_root_path_secure/ProtectedUsersPage';
+import { sitePath } from './sitePath';
 
 const ThreeBackground = lazy(() => import('./components/ThreeBackground'));
 
 const PROFILE_URL = 'https://github.com/BENBAHmed';
 const REPOSITORIES_URL = 'https://github.com/BENBAHmed?tab=repositories';
-const PROTECTED_USERS_URL = '/protectedUSERS_root_path_secure/';
+const PROTECTED_USERS_URL = sitePath('protectedUSERS_root_path_secure/');
 const SOURCE_URL = 'https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem';
 
 function ThemeModeIcon({ className = '' }: { className?: string }) {
   return (
     <>
-      <img className={`brand-mode-icon brand-logo-dark ${className}`} src="/icons/LOGOO-outline-avatar-white.png" alt="" aria-hidden="true" />
-      <img className={`brand-mode-icon brand-logo-light ${className}`} src="/icons/LOGOO-outline-avatar-black.png" alt="" aria-hidden="true" />
+      <img className={`brand-mode-icon brand-logo-dark ${className}`} src={sitePath('icons/LOGOO-outline-avatar-white.png')} alt="" aria-hidden="true" />
+      <img className={`brand-mode-icon brand-logo-light ${className}`} src={sitePath('icons/LOGOO-outline-avatar-black.png')} alt="" aria-hidden="true" />
     </>
   );
 }
@@ -64,9 +65,9 @@ function EcoHeader({
         </button>
         <a className="header-link github-link repositories-link" href={REPOSITORIES_URL} target="_blank" rel="noreferrer" aria-label="View repositories for BENBAHmed"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">BENBAHmed</span></a>
         <nav className="header-nav" aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a href="/about.html">About</a>
-          <a href="/timeline.html">Timeline</a>
+          <a href={sitePath()}>Home</a>
+          <a href={sitePath('about.html')}>About</a>
+          <a href={sitePath('timeline.html')}>Timeline</a>
         </nav>
       </div>
       <div className="header-side header-side-right">
@@ -89,11 +90,11 @@ function EcoLeftSidebar({ open, onClose }: { open: boolean; onClose: () => void 
         <div className="sidebar-content">
           <div className="sidebar-section-label">Navigation</div>
           <nav className="sidebar-nav" aria-label="ECO pages">
-            <a href="/" className="sidebar-link"><House size={18} /><span>Home</span><ChevronRight size={15} /></a>
-            <a href="/about.html" className="sidebar-link"><Info size={18} /><span>About</span></a>
-            <a href="/timeline.html" className="sidebar-link"><Clock3 size={18} /><span>Work timeline</span></a>
-            <a href="/#languages" className="sidebar-link"><Code2 size={18} /><span>Languages &amp; starters</span></a>
-            <a href="/#listen" className="sidebar-link"><ListMusic size={18} /><span>Music library</span></a>
+            <a href={sitePath()} className="sidebar-link"><House size={18} /><span>Home</span><ChevronRight size={15} /></a>
+            <a href={sitePath('about.html')} className="sidebar-link"><Info size={18} /><span>About</span></a>
+            <a href={sitePath('timeline.html')} className="sidebar-link"><Clock3 size={18} /><span>Work timeline</span></a>
+            <a href={sitePath('#languages')} className="sidebar-link"><Code2 size={18} /><span>Languages &amp; starters</span></a>
+            <a href={sitePath('#listen')} className="sidebar-link"><ListMusic size={18} /><span>Music library</span></a>
             <div className="sidebar-divider" />
             <a href={SOURCE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><ArrowUpRight size={18} /><span>Site starter source</span></a>
             <a href={PROFILE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><Github size={18} /><span>GitHub profile</span></a>
@@ -138,7 +139,7 @@ function EcoRightSidebar({
           </section>
           <section className="settings-section">
             <h3>Your music</h3>
-            <a className="setting-action" href="/#listen"><AudioLines size={17} /><span>Open your music library</span><ChevronRight size={15} /></a>
+            <a className="setting-action" href={sitePath('#listen')}><AudioLines size={17} /><span>Open your music library</span><ChevronRight size={15} /></a>
             <p className="settings-note">Private tracks and saved links stay in this browser on this device. They are never uploaded by this site.</p>
           </section>
           <section className="settings-section">
@@ -163,7 +164,7 @@ function HomePage() {
           <h1>Welcome to <span>Mohamed Benbah’s</span><br /><span className="gradient-text">portfolio</span></h1>
           <p className="hero-subtitle">Explore Mohamed’s public profile, projects, and updates on GitHub.</p>
           <div className="hero-actions">
-            <a className="primary-button logo-button" href="/about.html"><ThemeModeIcon /> About Mohamed <ArrowUpRight size={16} /></a>
+            <a className="primary-button logo-button" href={sitePath('about.html')}><ThemeModeIcon /> About Mohamed <ArrowUpRight size={16} /></a>
             <GitHubFollowButton />
             <a className="secondary-button" href="#listen" onClick={(event) => {
               event.preventDefault();
@@ -185,7 +186,7 @@ function HomePage() {
 
       <section className="content-section source-section">
         <div><span className="eyebrow">PROJECT TIMELINE</span><h2>Follow future updates.</h2><p>Project milestones can be added here as Mohamed’s public work grows.</p></div>
-        <a className="secondary-button" href="/timeline.html">View timeline <ArrowUpRight size={15} /></a>
+        <a className="secondary-button" href={sitePath('timeline.html')}>View timeline <ArrowUpRight size={15} /></a>
       </section>
 
       <LanguageShowcase />
