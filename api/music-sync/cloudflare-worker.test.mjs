@@ -98,10 +98,10 @@ test('relay rejects unconfigured origins and answers preflight for allowed origi
   assert.equal(noOriginLibrary.status, 403);
 });
 
-test('all ten configured Pages clients are allowed by the relay', async () => {
+test('only the configured client site is allowed by the relay', async () => {
   const env = createEnvironment();
   env.ALLOWED_ORIGINS = clientOrigins.join(',');
-  assert.equal(clientOrigins.length, 10);
+  assert.deepEqual(clientOrigins, ['https://mohamedbenbah.github.io']);
 
   for (const clientOrigin of clientOrigins) {
     const response = await worker.fetch(new Request('https://relay.example/v1/library', {
@@ -113,10 +113,10 @@ test('all ten configured Pages clients are allowed by the relay', async () => {
   }
 });
 
-test('configured local development clients are allowed by the relay', async () => {
+test('configured local development origins are allowed by the relay', async () => {
   const env = createEnvironment();
   env.ALLOWED_ORIGINS = localDevOrigins.join(',');
-  assert.equal(localDevOrigins.length, 16);
+  assert.deepEqual(localDevOrigins, ['http://localhost:5173', 'http://127.0.0.1:5173']);
 
   for (const localOrigin of localDevOrigins) {
     const response = await worker.fetch(new Request('https://relay.example/v1/library', {
