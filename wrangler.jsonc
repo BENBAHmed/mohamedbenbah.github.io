@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mohamedbenbah-music-sync",
+  "main": "api/music-sync/cloudflare-worker.mjs",
+  "compatibility_date": "2026-11-26",
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MUSIC_ROOMS",
+        "class_name": "MusicRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["MusicRoom"]
+    }
+  ],
+  "previews": {
+    "vars": {
+      "ALLOWED_ORIGINS": "https://mohamedbenbah.github.io,http://localhost:5173,http://127.0.0.1:5173"
+    },
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "MUSIC_ROOMS",
+          "class_name": "MusicRoom"
+        }
+      ]
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://mohamedbenbah.github.io,http://localhost:5173,http://127.0.0.1:5173"
+  }
+}

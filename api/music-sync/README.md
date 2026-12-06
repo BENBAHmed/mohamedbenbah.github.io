@@ -1,0 +1,81 @@
+# Optional music sync on Cloudflare
+
+The site runs without a music relay. To enable cross-device sync, deploy this
+Worker under the client’s Cloudflare account and set
+`VITE_MUSIC_SYNC_URL` to that deployment’s URL in the client repository.
+The Worker serves the `/v1/*` relay API and stores room data in a
+SQLite-backed Durable Object. It does not use R2, Prisma, or MongoDB.
+
+## Free Cloudflare setup
+
+Do **not** activate R2 or authorize its overage billing for this setup. From
+the repository root, run `npx wrangler login` once, then `npm run deploy:music`.
+Wrangler provisions the SQLite-backed `MUSIC_ROOMS` Durable Object. There is
+no R2 bucket or R2 billing binding. GitHub Pages continues to deploy the
+frontend.
+
+Check the configured Worker’s `/healthz` route. The relay is ready when it
+returns HTTP 200 with `{"status":"ok"}`.
+The Worker root returns a small JSON status message; it is an API endpoint, not
+the music website. Open the GitHub Pages site to use the player.
+
+On Cloudflare's Workers Free plan, Durable Objects have free daily operation
+limits and 5 GB of SQLite storage per account. Each audio file is limited to
+100 MB; total stored audio shares that 5 GB account allowance. Stay on the
+Workers Free plan: when free limits are reached, requests can fail until usage
+resets or storage is cleared, rather than automatically using paid R2. See
+[Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/),
+[Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/),
+and [Durable Objects limits](https://developers.cloudflare.com/durable-objects/platform/limits/).
+
+`ALLOWED_ORIGINS` is restricted to this site and localhost. Add another
+explicit origin only if this client intentionally pairs with another site.
+Do not put database credentials in `wrangler.jsonc`.
+Native browser audio downloads may omit the `Origin` header; the Worker permits
+those requests only on the paired audio-file endpoint, which still requires
+the room and device IDs from the pairing code.
+
+## GitHub Pages clients
+
+Set this public Actions repository variable and rerun the Pages deployment:
+
+`VITE_MUSIC_SYNC_URL=https://<your-worker>.<your-account>.workers.dev`
+
+Until configured, music synchronization stays disabled and local playback
+continues to work.
+
+## Pairing
+
+On the source site, open **Music library** and select **Create a private code**.
+On the other site, paste that code into **Sync music across clients**, select
+**Connect this site**, then confirm in the in-page prompt. Wait for
+**Private pairing · connected**. Saved audio URLs and imported audio files are
+shared; imported files appear on other sites only after their upload completes.
+Each file can be up to 100 MB. Public playlist tracks are not copied.
+
+Pairing codes are bearer credentials: anyone with a code can listen to or
+remove tracks in its room. Share them only with trusted people.
+
+## MongoDB and the Prisma API
+
+The MongoDB/Prisma API is separate from music sync. `api/.env.example` is the
+tracked template; `api/.env` is local-only and ignored by Git. The existing
+Prisma API is a Node.js server, not a static Pages function. Its private
+`DATABASE_URL` belongs in that Node API host's secret settings, never in the
+Pages workflow, `VITE_*` variables, or this Worker. Use the MongoDB Prisma
+schema and `npm --prefix api run db:push:mongodb`; PostgreSQL is an alternative,
+not an additional provider.
+
+The MongoDB password that was pasted into chat must be rotated before use. Do
+not paste the replacement into source control or chat. Enter it directly into
+the private API host settings after rotation.
+
+For local API development only, `api/.env` has been created as an ignored
+template. Fill in the GitHub OAuth values and the rotated MongoDB URI locally.
+The tracked template is `api/.env.example`. The music Worker does not read this
+file. Do not add a MongoDB URI to GitHub Pages or Cloudflare Worker variables.
+
+To let another GitHub Pages repository build its player against this Worker,
+add the public repository Actions variable `VITE_MUSIC_SYNC_URL` with the URL
+above. The main repository already defaults to this Worker URL, so this
+variable is optional here.
