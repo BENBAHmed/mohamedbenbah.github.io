@@ -27,6 +27,7 @@ npm ci
 npm run dev
 ```
 
+
 Build the static site with:
 
 ```powershell
@@ -62,3 +63,5 @@ variables.
 
 See [SECURITY.md](./SECURITY.md), [TERMS.md](./TERMS.md), and
 [COOKIE_POLICY.md](./COOKIE_POLICY.md) for site policies.
+
+ECOSYSTEM recommends learning all languages and starters.
